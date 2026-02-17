@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Loading</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #e6d6ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+/* Slider - FIXED */
+.slider {
+    width: 80%;
+    max-width: 800px;
+    height: auto; /* Auto height */
+    overflow: hidden;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    background: #e6d6ff;
+}
+
+.slides {
+    display: flex;
+    width: 900%; /* Adjusted for 9 images */
+    animation: slide 27s infinite; /* 3s per image * 9 images */
+}
+
+.slides img {
+    width: 11.11%; /* 100% / 9 images */
+    height: auto;
+    object-fit: contain;
+    background: #ffd6e7;
+    display: block;
+}
+
+/* Animation untuk 9 gambar */
+@keyframes slide {
+    0%, 10% { transform: translateX(0); } /* image 1 */
+    11.11%, 21.11% { transform: translateX(-11.11%); } /* image 2 */
+    22.22%, 32.22% { transform: translateX(-22.22%); } /* image 3 */
+    33.33%, 43.33% { transform: translateX(-33.33%); } /* image 4 */
+    44.44%, 54.44% { transform: translateX(-44.44%); } /* image 5 */
+    55.55%, 65.55% { transform: translateX(-55.55%); } /* image 6 */
+    66.66%, 76.66% { transform: translateX(-66.66%); } /* image 7 */
+    77.77%, 87.77% { transform: translateX(-77.77%); } /* image 8 */
+    88.88%, 100% { transform: translateX(-88.88%); } /* image 9 */
+}
+
+/* Final Image */
+#finalImage {
+    display: none;
+    margin-bottom: 40px;
+    width: 80%;
+    max-width: 800px;
+}
+
+#finalImage img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    display: block;
+}
+
+/* Progress */
+.progress-container {
+    width: 60%;
+    background: #ffffff;
+    border-radius: 50px;
+    overflow: hidden;
+    height: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #8b0000, #1e3a8a, #ff4da6);
+    transition: width 0.3s ease; /* Smooth transition */
+}
+
+.percentage {
+    margin-top: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #8b0000;
+}
+
+/* Button */
+#finishBtn {
+    margin-top: 25px;
+    padding: 12px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #8b0000, #1e3a8a);
+    color: white;
+    cursor: pointer;
+    display: none;
+    transition: 0.3s;
+}
+
+#finishBtn:hover {
+    transform: scale(1.05);
+}
+
+/* Responsive untuk mobile */
+@media (max-width: 768px) {
+    .slider {
+        width: 95%;
+    }
+    
+    .progress-container {
+        width: 80%;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Slider 1-9 -->
+<div class="slider">
+    <div class="slides">
+        <img src="https://res.cloudinary.com/dkehfwafs/image/upload/v1771289772/1_zkpbcz.png">
+        <img src="https://res.cloudinary.com/dkehfwafs/image/upload/v1771289772/2_tlqiwt.png">
+        <img src="https://res.cloudinary.com/dkehfwafs/image/upload/v1771289773/3_jo4wti.png">
+        <img src="https://res.cloudinary.com/dkehfwafs/image/upload/v1771289793/4_oncvd2.png">
+        <img src="https://res.cloudinary.com/dkehfwafs/image/upload/v1771289775/5_gsa60c.png">
+        <img src="https://res.cloudinary.com/dkehfwafs/image/upload/v1771289773/6_midcdm.png">
+        <img src="https://res.cloudinary.com/dkehfwafs/image/upload/v1771289773/7_vdums9.png">
+        <img src="https://res.cloudinary.com/dkehfwafs/image/upload/v1771289775/8_ytrgfl.png">
+        <img src="https://res.cloudinary.com/dkehfwafs/image/upload/v1771289776/9_pgy5vw.png">
+    </div>
+</div>
+
+<!-- Foto Final (100%) -->
+<div id="finalImage">
+    <img src="https://res.cloudinary.com/dkehfwafs/image/upload/v1771289775/10_iwldro.png">
+</div>
+
+<!-- Progress -->
+<div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+<div class="percentage" id="percentageText">0%</div>
+<button id="finishBtn" onclick="goNext()">Klik Disini ya Sayang</button>
+
+<script>
+const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTUnOaZnfrY_B9Unz3ANXHW-XvPichTGFZvOfeneIrpTj6jZfAg0HLa-luGZhvCIvdn5E7oLkm0zCxI/pub?output=csv";
+
+fetch(sheetURL)
+  .then(res => res.text())
+  .then(data => {
+      const rows = data.trim().split("\n");
+      const values = rows[1].split(",");
+      const targetProgress = parseInt(values[0].trim());
+      if (!isNaN(targetProgress)) {
+          animateProgress(targetProgress);
+      }
+  })
+  .catch(error => {
+      console.error("Error loading progress:", error);
+      // Fallback ke 100% untuk demo
+      animateProgress(100);
+  });
+
+function animateProgress(target) {
+    let current = 0;
+    const bar = document.getElementById("progressBar");
+    const text = document.getElementById("percentageText");
+    const button = document.getElementById("finishBtn");
+    const slider = document.querySelector(".slider");
+    const finalImage = document.getElementById("finalImage");
+    const speed = 40;
+
+    const interval = setInterval(() => {
+        if (current >= target) {
+            clearInterval(interval);
+            bar.style.width = target + "%";
+            text.innerText = target + "%";
+            
+            if (target >= 100) {
+                slider.style.display = "none";
+                finalImage.style.display = "block";
+                button.style.display = "inline-block";
+            }
+        } else {
+            current++;
+            bar.style.width = current + "%";
+            text.innerText = current + "%";
+        }
+    }, speed);
+}
+
+function goNext(){
+    window.location.href = "https://tr.ee/iIRhuZ6UEM"; // Isi dengan URL tujuan
+}
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
